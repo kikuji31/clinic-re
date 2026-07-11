@@ -1,0 +1,14 @@
+{
+  "name": "frontstore",
+  "version": "1.0.0",
+  "description": "Data-entry web app for keying new patient records into the clinic database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "dotenv": "^16.4.5"
+  }
+}

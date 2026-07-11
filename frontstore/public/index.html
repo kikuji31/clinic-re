@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontstore | คีย์ข้อมูลคนไข้ใหม่</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <span class="brand">Front<span>store</span></span>
+    <span class="navbar-sub">คีย์ข้อมูลคนไข้ใหม่</span>
+  </div>
+</header>
+
+<main>
+  <div class="page-inner">
+    <h1 class="page-title">เพิ่มข้อมูลคนไข้ใหม่</h1>
+    <p class="page-subtitle">กรอกข้อมูลคนไข้เพื่อบันทึกเข้าสู่ระบบฐานข้อมูลของคลินิก</p>
+
+    <div class="hn-preview-card">
+      <span class="hn-preview-label">HN ที่จะได้รับ (โดยประมาณ)</span>
+      <span class="hn-preview-value" id="hnPreview">กำลังโหลด...</span>
+    </div>
+
+    <form id="patientForm" class="patient-form" novalidate>
+
+      <div class="form-section">
+        <h2 class="form-section-title">ข้อมูลพื้นฐาน</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="first_name">ชื่อ <span class="required">*</span></label>
+            <input type="text" id="first_name" name="first_name" required>
+          </div>
+          <div class="form-field">
+            <label for="last_name">นามสกุล <span class="required">*</span></label>
+            <input type="text" id="last_name" name="last_name" required>
+          </div>
+          <div class="form-field">
+            <label for="nickname">ชื่อเล่น</label>
+            <input type="text" id="nickname" name="nickname">
+          </div>
+          <div class="form-field">
+            <label for="gender">เพศ</label>
+            <select id="gender" name="gender">
+              <option value="">— เลือกเพศ —</option>
+              <option value="ชาย">ชาย</option>
+              <option value="หญิง">หญิง</option>
+              <option value="อื่นๆ">อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="date_of_birth">วันเกิด</label>
+            <input type="date" id="date_of_birth" name="date_of_birth">
+          </div>
+          <div class="form-field">
+            <label for="id_card_number">เลขบัตรประชาชน</label>
+            <input type="text" id="id_card_number" name="id_card_number" maxlength="20">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">ข้อมูลติดต่อ</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="phone">เบอร์โทร <span class="required">*</span></label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+          <div class="form-field">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email">
+          </div>
+          <div class="form-field form-field--full">
+            <label for="address">ที่อยู่</label>
+            <textarea id="address" name="address" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">ข้อมูลทางการแพทย์</h2>
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="allergy_history">ประวัติแพ้ยา/สารเคมี</label>
+            <textarea id="allergy_history" name="allergy_history" rows="2" placeholder="ระบุ 'ไม่มี' หากไม่มีประวัติแพ้"></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="underlying_disease">โรคประจำตัว</label>
+            <textarea id="underlying_disease" name="underlying_disease" rows="2" placeholder="ระบุ 'ไม่มี' หากไม่มีโรคประจำตัว"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">ผู้ติดต่อฉุกเฉิน</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="emergency_contact_name">ชื่อผู้ติดต่อฉุกเฉิน</label>
+            <input type="text" id="emergency_contact_name" name="emergency_contact_name">
+          </div>
+          <div class="form-field">
+            <label for="emergency_contact_phone">เบอร์โทรฉุกเฉิน</label>
+            <input type="tel" id="emergency_contact_phone" name="emergency_contact_phone">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2 class="form-section-title">หมายเหตุ</h2>
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="notes">หมายเหตุเพิ่มเติม</label>
+            <textarea id="notes" name="notes" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="formMessage" class="form-message" role="alert"></div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn--ghost" id="resetBtn">ล้างฟอร์ม</button>
+        <button type="submit" class="btn btn--primary" id="submitBtn">บันทึกข้อมูลคนไข้</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<button id="scrollTopBtn" aria-label="เลื่อนขึ้นด้านบน">↑</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
