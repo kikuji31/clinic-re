@@ -1,0 +1,14 @@
+{
+  "name": "clinic-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard for sales staff and doctors to view clinic patient data",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5",
+    "dotenv": "^16.4.5"
+  }
+}

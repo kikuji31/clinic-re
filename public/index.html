@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinic Dashboard | คลินิกเสริมความงาม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#overview" class="brand">Clinic<span>Dashboard</span></a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview" class="nav-link">ภาพรวม</a>
+      <a href="#patients" class="nav-link">คนไข้</a>
+      <a href="#treatments" class="nav-link">ประวัติการรักษา</a>
+      <a href="#insights" class="nav-link">Insights</a>
+    </nav>
+
+    <button class="hamburger" id="hamburgerBtn" aria-label="เปิดเมนู" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#overview" class="nav-link">ภาพรวม</a>
+    <a href="#patients" class="nav-link">คนไข้</a>
+    <a href="#treatments" class="nav-link">ประวัติการรักษา</a>
+    <a href="#insights" class="nav-link">Insights</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="overview" class="section">
+    <div class="section-inner">
+      <h1 class="section-title">ภาพรวมคลินิก</h1>
+      <p class="section-subtitle">สรุปข้อมูลสำคัญสำหรับทีมเซลล์และคุณหมอ</p>
+
+      <div class="stat-grid" id="statGrid">
+        <div class="stat-card">
+          <span class="stat-label">คนไข้ทั้งหมด</span>
+          <span class="stat-value" id="statPatients">–</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">นัดหมายวันนี้</span>
+          <span class="stat-value" id="statApptsToday">–</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">นัดหมายที่กำลังจะถึง</span>
+          <span class="stat-value" id="statUpcoming">–</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">การรักษาทั้งหมด</span>
+          <span class="stat-value" id="statTreatments">–</span>
+        </div>
+        <div class="stat-card stat-card--accent">
+          <span class="stat-label">รายได้รวม</span>
+          <span class="stat-value" id="statRevenue">–</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PATIENTS ================= -->
+  <section id="patients" class="section section--alt">
+    <div class="section-inner">
+      <h2 class="section-title">รายชื่อคนไข้</h2>
+      <p class="section-subtitle">ค้นหาด้วยชื่อ, HN, หรือเบอร์โทร แล้วคลิกเพื่อดูประวัติรายคน</p>
+
+      <div class="toolbar">
+        <input type="text" id="patientSearch" class="search-input" placeholder="ค้นหาคนไข้... (ชื่อ / HN / เบอร์โทร)">
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="patientTable">
+          <thead>
+            <tr>
+              <th>HN</th>
+              <th>ชื่อ-นามสกุล</th>
+              <th>เพศ</th>
+              <th>วันเกิด</th>
+              <th>เบอร์โทร</th>
+              <th>วันที่ลงทะเบียน</th>
+            </tr>
+          </thead>
+          <tbody id="patientTableBody">
+            <tr><td colspan="6" class="empty-row">กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TREATMENTS ================= -->
+  <section id="treatments" class="section">
+    <div class="section-inner">
+      <h2 class="section-title">ประวัติการรักษา</h2>
+      <p class="section-subtitle">สำหรับคุณหมอ — ดูรายละเอียดการทำหัตถการ ผลลัพธ์ และผลข้างเคียง</p>
+
+      <div class="toolbar">
+        <input type="text" id="treatmentSearch" class="search-input" placeholder="ค้นหา... (ชื่อคนไข้ / HN / บริการ)">
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="treatmentTable">
+          <thead>
+            <tr>
+              <th>วันที่ทำ</th>
+              <th>คนไข้</th>
+              <th>บริการ</th>
+              <th>ผู้ให้บริการ</th>
+              <th>ผลลัพธ์</th>
+              <th>ผลข้างเคียง</th>
+              <th>นัดครั้งถัดไป</th>
+            </tr>
+          </thead>
+          <tbody id="treatmentTableBody">
+            <tr><td colspan="7" class="empty-row">กำลังโหลดข้อมูล...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSIGHTS ================= -->
+  <section id="insights" class="section section--alt">
+    <div class="section-inner">
+      <h2 class="section-title">Insights</h2>
+      <p class="section-subtitle">สรุปแนวโน้มจากข้อมูลจริงในระบบ</p>
+
+      <div class="insight-summary" id="insightSummary">
+        <p class="empty-row">กำลังวิเคราะห์ข้อมูล...</p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card viz-root">
+          <h3 class="chart-title">บริการยอดนิยม (Top 5)</h3>
+          <div class="chart-canvas-wrap"><canvas id="chartPopularServices"></canvas></div>
+        </div>
+        <div class="chart-card viz-root">
+          <h3 class="chart-title">รายได้แยกตามหมวดหมู่บริการ</h3>
+          <div class="chart-canvas-wrap"><canvas id="chartRevenueCategory"></canvas></div>
+        </div>
+        <div class="chart-card viz-root chart-card--wide">
+          <h3 class="chart-title">สถานะการนัดหมาย</h3>
+          <div class="chart-canvas-wrap"><canvas id="chartApptStatus"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Patient detail modal -->
+<div class="modal-overlay" id="patientModalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalCloseBtn" aria-label="ปิด">&times;</button>
+    <div id="modalContent"><p class="empty-row">กำลังโหลด...</p></div>
+  </div>
+</div>
+
+<button id="scrollTopBtn" aria-label="เลื่อนขึ้นด้านบน">↑</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
